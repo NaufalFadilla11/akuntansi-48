@@ -358,7 +358,7 @@ function go(k){tab=k;location.hash=k;render()}
 window.addEventListener('hashchange',()=>{const k=location.hash.slice(1);if(TT[k]&&k!=tab){tab=k;render()}});
 async function render(quiet){if(!token)return;const my=++seq;bangunNav();bangunPer();$('ttl').textContent=TT[tab]||'';
  $('sub').textContent=PERIODE_TAB.includes(tab)?lblPer():TGL_TAB.includes(tab)?'Per '+(P.sampai?tgl(P.sampai):'hari ini'):'';
- try{const html=await V[tab]();if(my!==seq)return;$('v').innerHTML=`<div class="view-enter">${html}</div>`;if(AFTER[tab])AFTER[tab]()}catch(e){if(e.message!=='login'&&my===seq)$('v').innerHTML=`<div class="card empty">${esc(e.message)}</div>`}}
+ try{const html=await V[tab]();if(my!==seq)return;if(LAST.tab!==tab||LAST.html!==html){$('v').innerHTML=quiet?`<div>${html}</div>`:`<div class="view-enter">${html}</div>`;LAST={tab,html}}if(AFTER[tab])AFTER[tab]()}catch(e){if(e.message!=='login'&&my===seq)$('v').innerHTML=`<div class="card empty">${esc(e.message)}</div>`}}
 async function mulai(){$('login').hidden=true;$('app').hidden=false;await render()}
 /* ---------- grafik ---------- */
 const short=n=>{const a=Math.abs(n);return (n<0?'-':'')+(a>=1e6?(a/1e6).toFixed(1).replace('.',',').replace(',0','')+' jt':a>=1e3?Math.round(a/1e3)+' rb':Math.round(a))};
@@ -369,7 +369,7 @@ function barChart(d){if(!d.length)return '<div class="empty">Belum ada data pada
  return `<svg viewBox="0 0 ${W} ${H+24}" class="chart" role="img" aria-label="Grafik penjualan dan beban per hari">${g}</svg>`}
 /* ---------- tampilan ---------- */
 const badge=j=>j.status=='VOID'?'<span class="bg bad">Dibalik</span>':j.jenis=='PEMBALIK'?'<span class="bg wn">Pembalik</span>':j.jenis=='MANUAL'?'<span class="bg n">Manual</span>':'<span class="bg ok">Penjualan</span>';
-const V={},AFTER={};
+const V={},AFTER={};let LAST={};
 V.ringkasan=async()=>{const d=await api('/api/laporan/ringkasan'+qs(per()));const dl=d.delta&&d.delta.persen!=null?`<small class="${d.delta.persen>=0?'up':'dn'}">${d.delta.persen>=0?'▲':'▼'} ${Math.abs(d.delta.persen).toLocaleString('id-ID')}% dari periode sebelumnya</small>`:'<small>&nbsp;</small>';
  const mt=d.metode.tunai+d.metode.nontunai,mx=Math.max(1,...d.top.map(x=>x.nilai));
  return `<div class="kpis"><div class="kpi"><span>Penjualan bersih</span><b>${rp(d.penjualan_bersih)}</b>${dl}</div>
@@ -472,7 +472,7 @@ V.logs=async()=>{const all=await api('/api/logs?limit=200');const sh=all.filter(
  return `<div class="bar"><div class="seg">${[['semua','Semua'],['ok','Berhasil'],['tolak','Ditolak']].map(([k,n])=>`<button class="${S.hasil==k?'on':''}" onclick="S.hasil='${k}';render()">${n}</button>`).join('')}</div><span class="sp"></span><span class="mu sm">${all.length} catatan terakhir · diperbarui otomatis</span></div>
  <div class="card">${sh.length?sh.map(l=>{const h=HASIL[l.hasil]||[l.hasil||'-','wn'];let pl='';try{pl=l.payload?JSON.stringify(JSON.parse(l.payload),null,2):''}catch(e){pl=l.payload}
  return `<div class="tl ${h[1]}"><span class="dot"></span><div style="flex:1;min-width:0"><div><b>${esc(kegiatan(l))}</b> <span class="bg ${h[1]}">${h[0]}</span></div><div class="mu sm">${wib(l.waktu)} · ${esc(l.pesan)}</div><details><summary>Detail teknis</summary><pre>HTTP ${l.status_code}\n${esc(l.method)} ${esc(l.endpoint)}\nrequest_id: ${esc(l.request_id||'-')}${pl?'\n\n'+esc(pl):''}</pre></details></div></div>`}).join(''):'<div class="empty">Tidak ada catatan.</div>'}</div>`};
-setInterval(()=>{if(token&&!$('app').hidden&&$('modal').hidden&&!document.querySelector('details[open]')&&['ringkasan','logs'].includes(tab))render()},8000);
+setInterval(()=>{const a=document.activeElement&&document.activeElement.tagName;if(token&&!$('app').hidden&&$('modal').hidden&&!document.querySelector('details[open]')&&!['INPUT','SELECT','TEXTAREA'].includes(a))render(true)},5000);   // segarkan semua halaman otomatis tiap 5 detik
 /* ---------- awal ---------- */
 (function(){const t=localStorage.getItem('temaB2')||'dark';document.documentElement.dataset.theme=t;
  $('lgi').innerHTML=$('bi').innerHTML='48';$('ti').innerHTML=ic('sun');$('oi').innerHTML=ic('out');
