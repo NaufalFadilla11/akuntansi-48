@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="id"><head><meta charset="utf-8"><title>Sistem Akuntansi</title>
+<html lang="id"><head><meta charset="utf-8"><title>Akuntansi 48</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
-:root{--bg:#f5f6f8;--sf:#fff;--sf2:#f9fafb;--bd:#e4e7ec;--tx:#101828;--mu:#667085;--ac:#0f766e;--ac2:#0d5f59;--acs:#e0f2f0;--ok:#067647;--oks:#dcfae6;--wn:#b54708;--wns:#fef0c7;--bad:#b42318;--bads:#fee4e2;--sh:0 1px 2px #1018280d,0 1px 3px #1018281a;--ch1:#0f766e;--ch2:#f79009}
-:root[data-theme=dark]{--bg:#0b0f14;--sf:#121820;--sf2:#0f141b;--bd:#242c38;--tx:#e8ebf0;--mu:#8e99aa;--ac:#2dd4bf;--ac2:#5eead4;--acs:#123533;--ok:#4ade80;--oks:#10301f;--wn:#fbbf24;--wns:#3a2c0a;--bad:#f87171;--bads:#3b1414;--sh:0 1px 2px #0006;--ch1:#2dd4bf;--ch2:#fbbf24}
+:root{--bg:#faf5ec;--sf:#fffdf9;--sf2:#f6efe2;--bd:#e6dccb;--tx:#1b1415;--mu:#75665f;--ac:#c8102e;--ac2:#a30d25;--acs:#fbe4e7;--gd:#c9a227;--gdt:#8a6a0f;--gds:#f6ecc8;--ok:#067647;--oks:#dcfae6;--wn:#b54708;--wns:#fef0c7;--bad:#b42318;--bads:#fee4e2;--sh:0 1px 2px #1b14150d,0 4px 14px #1b141514;--ch1:#c8102e;--ch2:#c9a227;--cg1:#fffdf9;--cg2:#fbf5e8;--side:#fffdf9;--tb:#fffdf9e6;--glow:#f6d9dd}
+:root[data-theme=dark]{--bg:#0a0809;--sf:#151114;--sf2:#0f0c0e;--bd:#2b2227;--tx:#f5efe4;--mu:#a69a93;--ac:#ff3355;--ac2:#ff6f86;--acs:#2d0e16;--gd:#d4af37;--gdt:#e6c458;--gds:#2a2310;--ok:#4ade80;--oks:#10301f;--wn:#fbbf24;--wns:#3a2c0a;--bad:#f87171;--bads:#3b1414;--sh:0 1px 2px #000a,0 8px 24px #0008;--ch1:#e0102f;--ch2:#d4af37;--cg1:#1a1417;--cg2:#120e10;--side:#0c0a0b;--tb:#0c0a0be6;--glow:#3b0b16}
 *{box-sizing:border-box}[hidden]{display:none!important}
 body{margin:0;font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--tx);-webkit-font-smoothing:antialiased}
 svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
@@ -66,12 +66,52 @@ details summary{cursor:pointer;color:var(--ac);font-size:12.5px;margin-top:4px}d
 @media(max-width:860px){.shell{grid-template-columns:1fr}.side{position:fixed;left:0;top:0;z-index:30;width:250px;transform:translateX(-100%);transition:transform .2s}.side.open{transform:none;box-shadow:0 0 40px #0006}.menu{display:inline-flex}.top,.content{padding-left:16px;padding-right:16px}}
 @media print{.side,.top .per,.bar,.btn,.menu,.tt{display:none!important}.shell{display:block}body{background:#fff;color:#000}.card,.kpi{box-shadow:none;border-color:#ccc}.top{position:static}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ===== Tema Merah - Hitam - Emas ===== */
+*{scrollbar-width:thin;scrollbar-color:#5a4a40 transparent}
+::selection{background:#e0102f;color:#fff}
+body{background:radial-gradient(900px 420px at 12% -8%,var(--glow),transparent 65%),radial-gradient(700px 380px at 100% 0,var(--gds),transparent 60%),var(--bg);background-attachment:fixed}
+.side{background:var(--side)}.side>*{position:relative;z-index:1}
+.side::after{content:'48';position:absolute;right:-18px;bottom:70px;font:900 170px/1 system-ui,sans-serif;letter-spacing:-.08em;color:var(--gd);opacity:.07;pointer-events:none;z-index:0}
+.logo{background:linear-gradient(145deg,#e0102f,#6e0918)!important;color:#f6d56b;border:1.5px solid #d4af37;font-weight:900;font-size:16px;letter-spacing:-.05em;box-shadow:0 0 0 3px #d4af3722,0 6px 16px #e0102f55;text-shadow:0 1px 0 #0007}
+.brand b,.top h1,.lgb h2{background:linear-gradient(90deg,var(--gdt),var(--gd));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.brand b{letter-spacing:.02em}
+.nv{border-radius:10px;transition:background .15s,color .15s}.nv:hover{background:var(--acs);color:var(--tx)}
+.nv.on{background:linear-gradient(90deg,var(--acs),transparent);color:var(--gdt);font-weight:600;box-shadow:inset 3px 0 0 var(--gd)}
+.grp{color:var(--gdt);opacity:.8}
+.top{background:var(--tb);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:3px solid var(--ac);border-bottom:1px solid var(--bd);box-shadow:0 1px 0 color-mix(in srgb,var(--gd) 40%,transparent)}
+.card,.kpi{background:linear-gradient(180deg,var(--cg1),var(--cg2));border:1px solid var(--bd);border-radius:14px}
+.kpi{position:relative;overflow:hidden}.kpi::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(var(--gd),transparent)}
+.kpi b{color:var(--tx)}
+.kpi:first-child{background:linear-gradient(135deg,#9a0c21,#2c0a10 90%);border-color:#b3192f}
+.kpi:first-child span,.kpi:first-child small{color:#f5cdd3}.kpi:first-child b{color:#fff}.kpi:first-child small.up{color:#9be7b5}.kpi:first-child small.dn{color:#ffb3b3}
+.btn{border-radius:10px;transition:border-color .15s,background .15s,filter .15s}.btn:hover{border-color:var(--gd);background:var(--sf2)}
+.btn.p,:root[data-theme=dark] .btn.p{background:linear-gradient(180deg,#e0102f,#a30b22);border-color:#ff4a63;color:#fff;box-shadow:0 4px 14px #e0102f44}
+.btn.p:hover{background:linear-gradient(180deg,#f01a39,#b30c25);border-color:var(--gd)}
+.seg{border-radius:10px}.seg button.on{background:linear-gradient(180deg,#e0102f,#a30b22);color:#fff}
+.chip{transition:border-color .15s}.chip:hover{border-color:var(--gd)}.chip.on{background:var(--gds);color:var(--gdt);border-color:var(--gd);box-shadow:none}
+input,select,textarea{background:var(--sf2);border-radius:10px}
+input:focus,select:focus,textarea:focus{border-color:var(--gd);box-shadow:0 0 0 3px color-mix(in srgb,var(--gd) 28%,transparent)}
+th{color:var(--gdt);background:var(--sf2);letter-spacing:.08em}
+tr.k:hover td{background:var(--acs)}tr.sub td{color:var(--gdt)}tr.grand td{border-top:2px solid var(--gd)}
+.bg.n{background:var(--gds);color:var(--gdt);border:1px solid color-mix(in srgb,var(--gd) 45%,transparent)}
+.hint{background:var(--gds);color:var(--gdt);border:1px solid color-mix(in srgb,var(--gd) 35%,transparent)}
+.hbar .tr i{background:linear-gradient(90deg,#a30b22,#ff3355 70%,var(--gd))}
+.md{border:1px solid color-mix(in srgb,var(--gd) 40%,var(--bd));border-top:3px solid var(--ac);border-radius:16px}.mh h3{color:var(--gdt)}
+.tt{background:#1b1416;color:#f5efe4;border:1px solid var(--gd)}.tt.bad{background:#8f0b1f;border-color:#ff4a63}
+.lgo{background:radial-gradient(760px 420px at 50% 0,var(--glow),transparent 70%),radial-gradient(500px 300px at 90% 100%,var(--gds),transparent 70%),var(--bg)}
+.lgb{border:1px solid color-mix(in srgb,var(--gd) 50%,var(--bd));box-shadow:0 20px 60px #000a;padding:30px;border-radius:18px}
+.lgb .logo{width:60px;height:60px;font-size:24px;border-radius:16px}
+.pc{background:linear-gradient(180deg,var(--cg1),var(--cg2));border-radius:14px;transition:border-color .15s,box-shadow .15s,transform .15s}
+.pc:hover{border-color:var(--gd);box-shadow:0 10px 24px #e0102f33;transform:translateY(-2px)}.pc .hg{color:var(--gdt);font-size:15px}
+.qb:hover{border-color:var(--gd);color:var(--gdt)}
+.cart{border-top:3px solid var(--ac)}.ln.tot span:last-child{color:var(--gdt)}
 </style></head><body>
-<div id="login" class="lgo" hidden><div class="lgb card"><div class="logo" id="lgi"></div><h2>Sistem Akuntansi</h2><p class="mu">Masuk untuk melihat pembukuan</p>
+<div id="login" class="lgo" hidden><div class="lgb card"><div class="logo" id="lgi"></div><h2>Akuntansi 48</h2><p class="mu">Masuk untuk melihat pembukuan</p>
 <div class="fg"><div class="f"><label for="lu">Username</label><input id="lu" autocomplete="username"></div><div class="f"><label for="lp">Password</label><input id="lp" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter')masuk()"></div></div>
 <button class="btn p" onclick="masuk()">Masuk</button><p id="lerr" class="err"></p></div></div>
 <div class="shell" id="app" hidden>
-<aside class="side" id="side"><div class="brand"><div class="logo" id="bi"></div><div><b>Sistem Akuntansi</b><small>Sistem B · jurnal otomatis</small></div></div><nav id="nav"></nav>
+<aside class="side" id="side"><div class="brand"><div class="logo" id="bi"></div><div><b>Akuntansi 48</b><small>Pembukuan · jurnal otomatis</small></div></div><nav id="nav"></nav>
 <div class="bt"><button class="nv" onclick="tema()"><span id="ti"></span><span>Ganti tema</span></button><button class="nv" onclick="keluar()"><span id="oi"></span><span>Keluar</span></button></div></aside>
 <main><header class="top"><div style="display:flex;gap:10px;align-items:center"><button class="btn menu sm" id="mb" onclick="$('side').classList.toggle('open')" aria-label="Menu"></button><div><h1 id="ttl"></h1><div class="sub" id="sub"></div></div></div><div class="per" id="per"></div></header>
 <div class="content" id="v"></div></main></div>
@@ -120,7 +160,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')tutup()});
 function keluar(){sessionStorage.removeItem('tokenB');token=null;$('app').hidden=true;$('login').hidden=false;tutup()}
 async function masuk(){try{const r=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:$('lu').value,password:$('lp').value})});
  const d=await r.json();if(!r.ok){$('lerr').textContent=d.error;return}token=d.token;sessionStorage.setItem('tokenB',token);$('lp').value='';$('lerr').textContent='';mulai()}catch(e){$('lerr').textContent='Tidak dapat terhubung ke server'}}
-function tema(){const t=document.documentElement.dataset.theme=='dark'?'light':'dark';document.documentElement.dataset.theme=t;localStorage.setItem('temaB',t)}
+function tema(){const t=document.documentElement.dataset.theme=='dark'?'light':'dark';document.documentElement.dataset.theme=t;localStorage.setItem('temaB2',t)}
 /* ---------- shell ---------- */
 function bangunNav(){$('nav').innerHTML=MENU.map(([g,it])=>`<div class="grp">${g}</div>`+it.map(([k,n,i])=>`<button class="nv ${tab==k?'on':''}" onclick="go('${k}')">${ic(i)}<span>${n}</span></button>`).join('')).join('')}
 function bangunPer(){let o='';
@@ -248,8 +288,8 @@ V.logs=async()=>{const all=await api('/api/logs?limit=200');const sh=all.filter(
  return `<div class="tl ${h[1]}"><span class="dot"></span><div style="flex:1;min-width:0"><div><b>${esc(kegiatan(l))}</b> <span class="bg ${h[1]}">${h[0]}</span></div><div class="mu sm">${wib(l.waktu)} · ${esc(l.pesan)}</div><details><summary>Detail teknis</summary><pre>HTTP ${l.status_code}\n${esc(l.method)} ${esc(l.endpoint)}\nrequest_id: ${esc(l.request_id||'-')}${pl?'\n\n'+esc(pl):''}</pre></details></div></div>`}).join(''):'<div class="empty">Tidak ada catatan.</div>'}</div>`};
 setInterval(()=>{if(token&&!$('app').hidden&&$('modal').hidden&&!document.querySelector('details[open]')&&['ringkasan','logs'].includes(tab))render()},8000);
 /* ---------- awal ---------- */
-(function(){const t=localStorage.getItem('temaB')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;
- $('lgi').innerHTML=$('bi').innerHTML=ic('book');$('ti').innerHTML=ic('sun');$('oi').innerHTML=ic('out');$('mb').innerHTML=ic('menu');
+(function(){const t=localStorage.getItem('temaB2')||'dark';document.documentElement.dataset.theme=t;
+ $('lgi').innerHTML=$('bi').innerHTML='48';$('ti').innerHTML=ic('sun');$('oi').innerHTML=ic('out');$('mb').innerHTML=ic('menu');
  try{const s=JSON.parse(sessionStorage.getItem('perB'));if(s&&s.preset!='bulan'){P=s}else setPreset('bulan')}catch(e){setPreset('bulan')}
  if(!TT[tab])tab='ringkasan';token?mulai().catch(()=>{}):$('login').hidden=false})();
 </script></body></html>
